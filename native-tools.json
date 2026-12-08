@@ -1,0 +1,440 @@
+[
+  {
+    "id": "package-version-server",
+    "repo": "zed-industries/package-version-server",
+    "required": true,
+    "tree": false,
+    "assets": {
+      "windows-amd64": "package-version-server-x86_64-pc-windows-msvc\\.zip",
+      "linux-amd64": "package-version-server-x86_64-unknown-linux-gnu\\.tar\\.gz"
+    },
+    "executable": {
+      "windows-amd64": "package-version-server.exe",
+      "linux-amd64": "package-version-server"
+    },
+    "tag": "v0.0.10"
+  },
+  {
+    "id": "delve-shim-dap",
+    "repo": "zed-industries/delve-shim-dap",
+    "required": true,
+    "tree": false,
+    "assets": {
+      "windows-amd64": "delve-shim-dap-x86_64-pc-windows-msvc\\.zip",
+      "linux-amd64": "delve-shim-dap-x86_64-unknown-linux-gnu\\.tar\\.gz"
+    },
+    "executable": {
+      "windows-amd64": "delve-shim-dap.exe",
+      "linux-amd64": "delve-shim-dap"
+    },
+    "tag": "v0.0.4",
+    "shim": true
+  },
+  {
+    "id": "docker-language-server",
+    "repo": "docker/docker-language-server",
+    "required": true,
+    "tree": false,
+    "assets": {
+      "windows-amd64": "docker-language-server-windows-amd64-v[\\d.]+\\.exe",
+      "linux-amd64": "docker-language-server-linux-amd64-v[\\d.]+"
+    },
+    "executable": {
+      "windows-amd64": "docker-language-server.exe",
+      "linux-amd64": "docker-language-server"
+    }
+  },
+  {
+    "id": "taplo",
+    "repo": "tamasfe/taplo",
+    "required": false,
+    "tree": false,
+    "assets": {
+      "windows-amd64": "taplo-windows-x86_64\\.zip",
+      "linux-amd64": "taplo-linux-x86_64\\.gz"
+    },
+    "executable": {
+      "windows-amd64": "taplo.exe",
+      "linux-amd64": "taplo"
+    }
+  },
+  {
+    "id": "rust-analyzer",
+    "repo": "rust-lang/rust-analyzer",
+    "required": false,
+    "tree": false,
+    "assets": {
+      "windows-amd64": "rust-analyzer-x86_64-pc-windows-msvc\\.zip",
+      "linux-amd64": "rust-analyzer-x86_64-unknown-linux-gnu\\.gz"
+    },
+    "executable": {
+      "windows-amd64": "rust-analyzer.exe",
+      "linux-amd64": "rust-analyzer"
+    }
+  },
+  {
+    "id": "clangd",
+    "repo": "clangd/clangd",
+    "required": false,
+    "tree": true,
+    "assets": {
+      "windows-amd64": "clangd-windows-[\\d.]+\\.zip",
+      "linux-amd64": "clangd-linux-[\\d.]+\\.zip"
+    },
+    "executable": {
+      "windows-amd64": "clangd.exe",
+      "linux-amd64": "clangd"
+    }
+  },
+  {
+    "id": "ruff",
+    "repo": "astral-sh/ruff",
+    "required": false,
+    "tree": false,
+    "assets": {
+      "windows-amd64": "ruff-x86_64-pc-windows-msvc\\.zip",
+      "linux-amd64": "ruff-x86_64-unknown-linux-gnu\\.tar\\.gz"
+    },
+    "executable": {
+      "windows-amd64": "ruff.exe",
+      "linux-amd64": "ruff"
+    }
+  },
+  {
+    "id": "ty",
+    "repo": "astral-sh/ty",
+    "required": false,
+    "tree": false,
+    "assets": {
+      "windows-amd64": "ty-x86_64-pc-windows-msvc\\.zip",
+      "linux-amd64": "ty-x86_64-unknown-linux-gnu\\.tar\\.gz"
+    },
+    "executable": {
+      "windows-amd64": "ty.exe",
+      "linux-amd64": "ty"
+    }
+  },
+  {
+    "id": "uv",
+    "repo": "astral-sh/uv",
+    "required": false,
+    "tree": true,
+    "assets": {
+      "windows-amd64": "uv-x86_64-pc-windows-msvc\\.zip",
+      "linux-amd64": "uv-x86_64-unknown-linux-gnu\\.tar\\.gz"
+    },
+    "executable": {
+      "windows-amd64": "uv.exe",
+      "linux-amd64": "uv"
+    }
+  },
+  {
+    "id": "marksman",
+    "repo": "artempyanykh/marksman",
+    "required": false,
+    "tree": false,
+    "assets": {
+      "windows-amd64": "marksman\\.exe",
+      "linux-amd64": "marksman-linux-x64"
+    },
+    "executable": {
+      "windows-amd64": "marksman.exe",
+      "linux-amd64": "marksman"
+    }
+  },
+  {
+    "id": "lua-language-server",
+    "repo": "LuaLS/lua-language-server",
+    "required": false,
+    "tree": true,
+    "assets": {
+      "windows-amd64": "lua-language-server-[\\d.]+-win32-x64\\.zip",
+      "linux-amd64": "lua-language-server-[\\d.]+-linux-x64\\.tar\\.gz"
+    },
+    "executable": {
+      "windows-amd64": "lua-language-server.exe",
+      "linux-amd64": "lua-language-server"
+    }
+  },
+  {
+    "id": "terraform-ls",
+    "repo": "hashicorp/terraform-ls",
+    "required": false,
+    "tree": false,
+    "assets": {
+      "windows-amd64": "terraform-ls_[\\d.]+_windows_amd64\\.zip",
+      "linux-amd64": "terraform-ls_[\\d.]+_linux_amd64\\.zip"
+    },
+    "executable": {
+      "windows-amd64": "terraform-ls.exe",
+      "linux-amd64": "terraform-ls"
+    },
+    "hashicorp": true
+  },
+  {
+    "id": "shellcheck",
+    "repo": "koalaman/shellcheck",
+    "required": false,
+    "tree": false,
+    "assets": {
+      "windows-amd64": "shellcheck-v[\\d.]+\\.zip",
+      "linux-amd64": "shellcheck-v[\\d.]+\\.linux\\.x86_64\\.tar\\.xz"
+    },
+    "executable": {
+      "windows-amd64": "shellcheck.exe",
+      "linux-amd64": "shellcheck"
+    }
+  },
+  {
+    "id": "shfmt",
+    "repo": "mvdan/sh",
+    "required": false,
+    "tree": false,
+    "assets": {
+      "windows-amd64": "shfmt_v[\\d.]+_windows_amd64\\.exe",
+      "linux-amd64": "shfmt_v[\\d.]+_linux_amd64"
+    },
+    "executable": {
+      "windows-amd64": "shfmt.exe",
+      "linux-amd64": "shfmt"
+    }
+  },
+  {
+    "id": "yamlfmt",
+    "repo": "google/yamlfmt",
+    "required": false,
+    "tree": false,
+    "assets": {
+      "windows-amd64": "yamlfmt_[\\d.]+_Windows_x86_64\\.zip",
+      "linux-amd64": "yamlfmt_[\\d.]+_Linux_x86_64\\.tar\\.gz"
+    },
+    "executable": {
+      "windows-amd64": "yamlfmt.exe",
+      "linux-amd64": "yamlfmt"
+    }
+  },
+  {
+    "id": "yq",
+    "repo": "mikefarah/yq",
+    "required": false,
+    "tree": false,
+    "assets": {
+      "windows-amd64": "yq_windows_amd64\\.exe",
+      "linux-amd64": "yq_linux_amd64"
+    },
+    "executable": {
+      "windows-amd64": "yq.exe",
+      "linux-amd64": "yq"
+    }
+  },
+  {
+    "id": "jq",
+    "repo": "jqlang/jq",
+    "required": false,
+    "tree": false,
+    "assets": {
+      "windows-amd64": "jq-windows-amd64\\.exe",
+      "linux-amd64": "jq-linux-amd64"
+    },
+    "executable": {
+      "windows-amd64": "jq.exe",
+      "linux-amd64": "jq"
+    }
+  },
+  {
+    "id": "texlab",
+    "repo": "latex-lsp/texlab",
+    "required": false,
+    "tree": false,
+    "assets": {
+      "windows-amd64": "texlab-x86_64-windows\\.zip",
+      "linux-amd64": "texlab-x86_64-linux\\.tar\\.gz"
+    },
+    "executable": {
+      "windows-amd64": "texlab.exe",
+      "linux-amd64": "texlab"
+    }
+  },
+  {
+    "id": "tinymist",
+    "repo": "Myriad-Dreamin/tinymist",
+    "required": false,
+    "tree": false,
+    "assets": {
+      "windows-amd64": "tinymist-x86_64-pc-windows-msvc\\.zip",
+      "linux-amd64": "tinymist-x86_64-unknown-linux-gnu\\.tar\\.gz"
+    },
+    "executable": {
+      "windows-amd64": "tinymist.exe",
+      "linux-amd64": "tinymist"
+    }
+  },
+  {
+    "id": "zls",
+    "repo": "zigtools/zls",
+    "required": false,
+    "tree": false,
+    "assets": {
+      "windows-amd64": "zls-x86_64-windows\\.zip",
+      "linux-amd64": "zls-x86_64-linux\\.tar\\.xz"
+    },
+    "executable": {
+      "windows-amd64": "zls.exe",
+      "linux-amd64": "zls"
+    }
+  },
+  {
+    "id": "lemminx",
+    "repo": "redhat-developer/vscode-xml",
+    "required": false,
+    "tree": false,
+    "assets": {
+      "windows-amd64": "lemminx-win32(?:-x86_64|-x64)?\\.(?:zip|exe)",
+      "linux-amd64": "lemminx-linux(?:-x86_64|-x64)(?:\\.zip|\\.tar\\.gz)?"
+    },
+    "executable": {
+      "windows-amd64": "lemminx.exe",
+      "linux-amd64": "lemminx"
+    }
+  },
+  {
+    "id": "sqls",
+    "repo": "sqls-server/sqls",
+    "required": false,
+    "tree": false,
+    "assets": {
+      "windows-amd64": "sqls_[\\d.]+_windows_amd64\\.(?:zip|tar\\.gz)",
+      "linux-amd64": "sqls_[\\d.]+_linux_amd64\\.tar\\.gz"
+    },
+    "executable": {
+      "windows-amd64": "sqls.exe",
+      "linux-amd64": "sqls"
+    }
+  },
+  {
+    "id": "buf",
+    "repo": "bufbuild/buf",
+    "required": false,
+    "tree": false,
+    "assets": {
+      "windows-amd64": "buf-Windows-x86_64\\.exe",
+      "linux-amd64": "buf-Linux-x86_64"
+    },
+    "executable": {
+      "windows-amd64": "buf.exe",
+      "linux-amd64": "buf"
+    }
+  },
+  {
+    "id": "protols",
+    "repo": "coder3101/protols",
+    "required": false,
+    "tree": false,
+    "assets": {
+      "windows-amd64": "protols-x86_64-pc-windows-msvc\\.(?:zip|exe)",
+      "linux-amd64": "protols-x86_64-unknown-linux-gnu\\.(?:tar\\.gz|gz)"
+    },
+    "executable": {
+      "windows-amd64": "protols.exe",
+      "linux-amd64": "protols"
+    }
+  },
+  {
+    "id": "helm-ls",
+    "repo": "mrjosh/helm-ls",
+    "required": false,
+    "tree": false,
+    "assets": {
+      "windows-amd64": "helm_ls_windows_amd64\\.exe",
+      "linux-amd64": "helm_ls_linux_amd64"
+    },
+    "executable": {
+      "windows-amd64": "helm_ls.exe",
+      "linux-amd64": "helm_ls"
+    }
+  },
+  {
+    "id": "actionlint",
+    "repo": "rhysd/actionlint",
+    "required": false,
+    "tree": false,
+    "assets": {
+      "windows-amd64": "actionlint_[\\d.]+_windows_amd64\\.zip",
+      "linux-amd64": "actionlint_[\\d.]+_linux_amd64\\.tar\\.gz"
+    },
+    "executable": {
+      "windows-amd64": "actionlint.exe",
+      "linux-amd64": "actionlint"
+    }
+  },
+  {
+    "id": "biome",
+    "repo": "biomejs/biome",
+    "required": false,
+    "tree": false,
+    "assets": {
+      "windows-amd64": "biome-win32-x64\\.exe",
+      "linux-amd64": "biome-linux-x64"
+    },
+    "executable": {
+      "windows-amd64": "biome.exe",
+      "linux-amd64": "biome"
+    }
+  },
+  {
+    "id": "just",
+    "repo": "casey/just",
+    "required": false,
+    "tree": false,
+    "assets": {
+      "windows-amd64": "just-[\\d.]+-x86_64-pc-windows-msvc\\.zip",
+      "linux-amd64": "just-[\\d.]+-x86_64-unknown-linux-musl\\.tar\\.gz"
+    },
+    "executable": {
+      "windows-amd64": "just.exe",
+      "linux-amd64": "just"
+    }
+  },
+  {
+    "id": "stylua",
+    "repo": "JohnnyMorganz/StyLua",
+    "required": false,
+    "tree": false,
+    "assets": {
+      "windows-amd64": "stylua-windows-x86_64\\.zip",
+      "linux-amd64": "stylua-linux-x86_64\\.zip"
+    },
+    "executable": {
+      "windows-amd64": "stylua.exe",
+      "linux-amd64": "stylua"
+    }
+  },
+  {
+    "id": "autocorrect",
+    "repo": "huacnlee/autocorrect",
+    "required": false,
+    "tree": false,
+    "assets": {
+      "windows-amd64": "autocorrect-windows-amd64\\.zip",
+      "linux-amd64": "autocorrect-linux-amd64\\.tar\\.gz"
+    },
+    "executable": {
+      "windows-amd64": "autocorrect.exe",
+      "linux-amd64": "autocorrect"
+    }
+  },
+  {
+    "id": "codelldb",
+    "repo": "vadimcn/codelldb",
+    "required": false,
+    "tree": true,
+    "assets": {
+      "windows-amd64": "codelldb-x86_64-windows\\.vsix",
+      "linux-amd64": "codelldb-x86_64-linux\\.vsix"
+    },
+    "executable": {
+      "windows-amd64": "codelldb.exe",
+      "linux-amd64": "codelldb"
+    }
+  }
+]

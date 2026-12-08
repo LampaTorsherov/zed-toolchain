@@ -1,0 +1,96 @@
+name: Export Zed extensions (scratch image)
+
+on:
+  workflow_dispatch:
+    inputs:
+      max_wasm_api_version:
+        description: 'Maximum extension WASM API (Zed 1.31.0 Stable = 0.7.0)'
+        type: string
+        default: '0.7.0'
+        required: true
+      strict:
+        description: 'Fail if any optional extension cannot be downloaded'
+        type: boolean
+        default: false
+      workers:
+        description: 'Parallel downloads (1-16)'
+        type: number
+        default: 8
+      layer_mib:
+        description: 'Target maximum estimated uncompressed layer size (MiB)'
+        type: number
+        default: 768
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      WORK_DIR: ${{ runner.temp }}/zed-export
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Download compatible extensions
+        shell: bash
+        env:
+          MAX_WASM_API_VERSION: ${{ inputs.max_wasm_api_version }}
+          STRICT: ${{ inputs.strict }}
+          WORKERS: ${{ inputs.workers }}
+          LAYER_MIB: ${{ inputs.layer_mib }}
+        run: |
+          set -euo pipefail
+          extra=()
+          if [[ "$STRICT" == true ]]; then extra+=(--strict); fi
+          python scripts/export-zed.py \
+            --output "$WORK_DIR" \
+            --max-wasm-api-version "$MAX_WASM_API_VERSION" \
+            --workers "$WORKERS" \
+            --layer-mib "$LAYER_MIB" "${extra[@]}"
+      - name: Upload manifest
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zed-export-manifest
+          path: ${{ env.WORK_DIR }}/manifest.json
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Build and publish scratch image
+        id: publish
+        shell: bash
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}:zed-export-run${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker build --platform linux/amd64 \
+            --label "org.opencontainers.image.source=https://github.com/${GITHUB_REPOSITORY}" \
+            --tag "$IMAGE" "$WORK_DIR/context"
+          docker push "$IMAGE"
+          echo "image=$IMAGE" >> "$GITHUB_OUTPUT"
+      - name: Print extraction instructions
+        shell: bash
+        env:
+          IMAGE: ${{ steps.publish.outputs.image }}
+        run: |
+          {
+            echo '### Zed transfer image'
+            echo "Image: \`$IMAGE\`"
+            jq -r '"Downloaded: \(.downloaded)/\(.requested); missing: \(.failed)"' "$WORK_DIR/manifest.json"
+            echo ''
+            echo '```bash'
+            echo "docker pull '$IMAGE'"
+            echo "CID=\$(docker create '$IMAGE' /bin/true)"
+            echo 'mkdir -p ./zed-export'
+            echo 'docker cp "$CID:/export/." ./zed-export/'
+            echo 'docker rm "$CID"'
+            echo '```'
+            echo 'Optional entries not exported:'
+            jq -r '.extensions[] | select(.status != "ok") | "- " + .id + ": " + .status' "$WORK_DIR/manifest.json"
+          } >> "$GITHUB_STEP_SUMMARY"
