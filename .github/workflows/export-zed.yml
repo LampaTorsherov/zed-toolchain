@@ -29,9 +29,10 @@ jobs:
   export:
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    env:
-      WORK_DIR: ${{ runner.temp }}/zed-export
     steps:
+      - name: Initialize environment
+        shell: bash
+        run: echo "WORK_DIR=$RUNNER_TEMP/zed-export" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
